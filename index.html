@@ -86,6 +86,19 @@
   .kicker{font-size:.85rem;letter-spacing:.42em;text-transform:uppercase;color:var(--terra);font-weight:600;margin-bottom:.4rem}
   .lead{max-width:580px;margin:1rem auto 0;color:#5d5a47;font-size:1.15rem}
 
+  /* ---------- Fotos tipo polaroid ---------- */
+  .polas{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(1rem,2.2vw,1.8rem);margin-top:2.6rem}
+  .polas>div{width:clamp(150px,40vw,180px)}
+  .pola{background:#fffaf0;padding:.7rem .7rem .4rem;border:1px solid rgba(205,184,140,.55);box-shadow:0 14px 28px -14px rgba(90,70,30,.5);transform:rotate(var(--r,0deg));transition:transform .4s}
+  .pola:hover{transform:rotate(0) scale(1.04)}
+  .pola .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:
+      radial-gradient(circle at 30% 30%,rgba(204,134,92,.35),transparent 60%),radial-gradient(circle at 75% 70%,rgba(150,160,108,.45),transparent 62%),#efe3cb}
+  .pola .ph::after{content:"♡";position:absolute;inset:0;display:grid;place-items:center;font-size:2.2rem;color:rgba(111,122,79,.55)}
+  .pola .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;filter:sepia(.18) saturate(.92)}
+  .pola figcaption{min-height:2.1rem;padding:.35rem 0 .1rem;font-family:var(--script);font-size:1.5rem;line-height:1.2;color:var(--ink)}
+  .finally{font-family:var(--script);font-size:clamp(2.4rem,7vw,3.6rem);color:var(--olive);margin-top:2.6rem;line-height:1.2}
+  .finally span{color:var(--terra)}
+
   /* ---------- Cuenta atrás ---------- */
   .count{display:flex;justify-content:center;gap:clamp(.5rem,3.5vw,2.5rem);margin-top:2.2rem;flex-wrap:wrap}
   .count div{min-width:clamp(58px,17vw,78px)}
@@ -232,10 +245,31 @@
     <p class="place rv" id="placeText">Toledo</p>
   </div>
   <img class="skyline" id="sky1" alt="" aria-hidden="true">
-  <a class="scroll" href="#cuenta">Desliza</a>
+  <a class="scroll" href="#bodas">Desliza</a>
 </header>
 
 <!-- CUENTA ATRÁS -->
+<!-- NUESTRAS BODAS -->
+<section class="alt" id="bodas">
+  <div class="wash w-terra" style="width:380px;height:380px;top:-120px;left:-120px;opacity:.4"></div>
+  <div class="wash w-olive" style="width:420px;height:420px;bottom:-140px;right:-140px;opacity:.45"></div>
+  <svg class="br r" viewBox="0 0 200 300"><use href="#br2"/></svg>
+  <div class="wrap" style="max-width:1100px">
+    <p class="kicker rv">Nuestra historia</p>
+    <h2 class="rv">Hemos vivido tantas bodas juntos…</h2>
+    <svg class="orn"><use href="#orn"/></svg>
+    <div class="polas">
+      <!-- Cambia las fotos en la carpeta «fotos» (foto1.jpg … foto5.jpg) y, si quieres, el texto de cada pie -->
+      <div class="rv"><figure class="pola" style="--r:-4deg"><div class="ph"><img src="fotos/foto1.jpg" alt="Paloma y Eduardo en una boda" loading="lazy" onerror="this.remove()"></div><figcaption></figcaption></figure></div>
+      <div class="rv"><figure class="pola" style="--r:3deg"><div class="ph"><img src="fotos/foto2.jpg" alt="Paloma y Eduardo en una boda" loading="lazy" onerror="this.remove()"></div><figcaption></figcaption></figure></div>
+      <div class="rv"><figure class="pola" style="--r:-2deg"><div class="ph"><img src="fotos/foto3.jpg" alt="Paloma y Eduardo en una boda" loading="lazy" onerror="this.remove()"></div><figcaption></figcaption></figure></div>
+      <div class="rv"><figure class="pola" style="--r:4deg"><div class="ph"><img src="fotos/foto4.jpg" alt="Paloma y Eduardo en una boda" loading="lazy" onerror="this.remove()"></div><figcaption></figcaption></figure></div>
+      <div class="rv"><figure class="pola" style="--r:-3deg"><div class="ph"><img src="fotos/foto5.jpg" alt="Paloma y Eduardo en una boda" loading="lazy" onerror="this.remove()"></div><figcaption></figcaption></figure></div>
+    </div>
+    <p class="finally rv">…y por fin, nos toca a nosotros <span>♡</span></p>
+  </div>
+</section>
+
 <section id="cuenta">
   <div class="wash w-olive" style="width:380px;height:380px;top:-120px;left:-120px;opacity:.5"></div>
   <div class="wash w-terra" style="width:340px;height:340px;bottom:-120px;right:-100px;opacity:.4"></div>
