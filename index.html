@@ -89,13 +89,12 @@
   /* ---------- Fotos tipo polaroid ---------- */
   .polas{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(1rem,2.2vw,1.8rem);margin-top:2.6rem}
   .polas>div{width:clamp(150px,40vw,180px)}
-  .pola{background:#fffaf0;padding:.7rem .7rem .4rem;border:1px solid rgba(205,184,140,.55);box-shadow:0 14px 28px -14px rgba(90,70,30,.5);transform:rotate(var(--r,0deg));transition:transform .4s}
+  .pola{background:#fffaf0;padding:.75rem;border:1px solid rgba(205,184,140,.55);box-shadow:0 14px 28px -14px rgba(90,70,30,.5);transform:rotate(var(--r,0deg));transition:transform .4s}
   .pola:hover{transform:rotate(0) scale(1.04)}
   .pola .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:
       radial-gradient(circle at 30% 30%,rgba(204,134,92,.35),transparent 60%),radial-gradient(circle at 75% 70%,rgba(150,160,108,.45),transparent 62%),#efe3cb}
   .pola .ph::after{content:"♡";position:absolute;inset:0;display:grid;place-items:center;font-size:2.2rem;color:rgba(111,122,79,.55)}
   .pola .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;filter:sepia(.18) saturate(.92)}
-  .pola figcaption{min-height:2.1rem;padding:.35rem 0 .1rem;font-family:var(--script);font-size:1.5rem;line-height:1.2;color:var(--ink)}
   .finally{font-family:var(--script);font-size:clamp(2.4rem,7vw,3.6rem);color:var(--olive);margin-top:2.6rem;line-height:1.2}
   .finally span{color:var(--terra)}
 
@@ -191,6 +190,22 @@
   .rv.in{opacity:1;transform:none}
   @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
+<script>
+  // Fotos: si un nombre no coincide (mayúsculas o extensión), prueba variantes antes de ocultarla
+  function imgFb(img){
+    if(!img.dataset.v){
+      const m=img.getAttribute('src').match(/^(.*\/)?([^\/]+?)\.([A-Za-z]+)$/);
+      if(!m){img.remove();return}
+      const dir=m[1]||'',base=m[2],ext=m[3],low=base.toLowerCase(),cap=low.charAt(0).toUpperCase()+low.slice(1),v=[];
+      [base,low,cap].forEach(b=>[ext,'jpg','jpeg','png','JPG','JPEG','PNG'].forEach(e=>{const u=dir+b+'.'+e;if(u!==img.getAttribute('src')&&!v.includes(u))v.push(u)}));
+      img.dataset.v=JSON.stringify(v);img.dataset.i='0';
+    }
+    const v=JSON.parse(img.dataset.v),i=+img.dataset.i;
+    if(i>=v.length){img.remove();return}
+    img.dataset.i=i+1;img.src=v[i];
+  }
+
+</script>
 </head>
 <body>
 
@@ -259,12 +274,12 @@
     <h2 class="rv">Hemos vivido tantas bodas juntos…</h2>
     <svg class="orn"><use href="#orn"/></svg>
     <div class="polas">
-      <!-- Cambia las fotos en la carpeta «fotos» (foto1.jpg … foto5.jpg) y, si quieres, el texto de cada pie -->
-      <div class="rv"><figure class="pola" style="--r:-4deg"><div class="ph"><img src="fotos/boda1.jpeg" alt="Paloma y Eduardo en una boda" loading="lazy" onerror="this.remove()"></div><figcaption></figcaption></figure></div>
-      <div class="rv"><figure class="pola" style="--r:3deg"><div class="ph"><img src="fotos/boda2.png" alt="Paloma y Eduardo en una boda" loading="lazy" onerror="this.remove()"></div><figcaption></figcaption></figure></div>
-      <div class="rv"><figure class="pola" style="--r:-2deg"><div class="ph"><img src="fotos/boda3.jpeg" alt="Paloma y Eduardo en una boda" loading="lazy" onerror="this.remove()"></div><figcaption></figcaption></figure></div>
-      <div class="rv"><figure class="pola" style="--r:4deg"><div class="ph"><img src="fotos/boda5.jpeg" alt="Paloma y Eduardo en una boda" loading="lazy" onerror="this.remove()"></div><figcaption></figcaption></figure></div>
-      <div class="rv"><figure class="pola" style="--r:-3deg"><div class="ph"><img src="fotos/Boda6.png" alt="Paloma y Eduardo en una boda" loading="lazy" onerror="this.remove()"></div><figcaption></figcaption></figure></div>
+      <!-- Fotos en la carpeta «fotos» junto a este HTML -->
+      <div class="rv"><figure class="pola" style="--r:-4deg"><div class="ph"><img src="fotos/boda1.jpeg" alt="Paloma y Eduardo en una boda" loading="lazy" onerror="imgFb(this)"></div></figure></div>
+      <div class="rv"><figure class="pola" style="--r:3deg"><div class="ph"><img src="fotos/boda2.png" alt="Paloma y Eduardo en una boda" loading="lazy" onerror="imgFb(this)"></div></figure></div>
+      <div class="rv"><figure class="pola" style="--r:-2deg"><div class="ph"><img src="fotos/boda3.jpeg" alt="Paloma y Eduardo en una boda" loading="lazy" onerror="imgFb(this)"></div></figure></div>
+      <div class="rv"><figure class="pola" style="--r:4deg"><div class="ph"><img src="fotos/boda5.jpeg" alt="Paloma y Eduardo en una boda" loading="lazy" onerror="imgFb(this)"></div></figure></div>
+      <div class="rv"><figure class="pola" style="--r:-3deg"><div class="ph"><img src="fotos/Boda6.png" alt="Paloma y Eduardo en una boda" loading="lazy" onerror="imgFb(this)"></div></figure></div>
     </div>
     <p class="finally rv">…y por fin, nos toca a nosotros <span>♡</span></p>
   </div>
